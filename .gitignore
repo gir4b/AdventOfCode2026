@@ -1,0 +1,63 @@
+//Athropic Claude generated
+
+# Objektové súbory
+*.o
+*.obj
+*.ko
+*.elf
+
+# Knižnice
+*.a
+*.lib
+*.so
+*.so.*
+*.dll
+*.dylib
+
+# Spustiteľné súbory
+*.exe
+*.out
+*.app
+a.out
+
+# Build priečinky
+build/
+bin/
+obj/
+out/
+Debug/
+Release/
+cmake-build-*/
+
+# Generované súbory prekladača/linkera
+*.d
+*.map
+*.gch
+*.pch
+*.su
+*.dSYM/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+
+# Debug a profilovanie
+core
+*.core
+vgcore.*
+gmon.out
+
+# Editor a systém
+.vscode/
+.vs/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Logy a dočasné súbory
+*.log
+*.tmp

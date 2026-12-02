@@ -2,7 +2,7 @@
 // date:         2. 12. 2026
 // translator:   gcc (Debian 14.2.0-19) 14.2.0
 // assignment:   https://adventofcode.com/2026/day/2
-// summary:
+
 
 #include <stdio.h>
 #include <stdlib.h>

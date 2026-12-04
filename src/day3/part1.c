@@ -22,7 +22,7 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    bool table[150][150] = {0};
+    bool table[141][141] = {0};
     char i;
     int riadok = 0;
     int stlpec = 0;
@@ -49,17 +49,15 @@ int main(int argc, char *argv[])
 
     int squares_count = 0;
 
-
-
-    for (int i = 0; i <= 150; i++)
+    for (int i = 0; i <= 140; i++)
     {
-        for (int j = 0; j <= 150; j++)
+        for (int j = 0; j <= 140; j++)
         {
             if (table[i][j])
 
             {
 
-                for (int k = 1; k < min(150 - j, 150 - i); k++)
+                for (int k = 1; k < min(141 - j, 141 - i); k++)
                 {
                     if (table[i][j + k] && table[i + k][j] && table[i + k][j + k])
                     {

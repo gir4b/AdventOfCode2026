@@ -75,7 +75,7 @@ int main(int argc, char *argv[])
 
     while (fgets(string, 16, file) != NULL)
     {
-        // line 73 is made by AI:
+        // line 79 is made by AI:
         string[strcspn(string, "\r\n")] = '\0';
         strcat(buffer, string);
     }

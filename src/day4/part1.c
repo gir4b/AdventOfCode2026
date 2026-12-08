@@ -3,30 +3,52 @@
 // translator:   gcc (Debian 14.2.0-19) 14.2.0
 // assignment:   https://adventofcode.com/2026/day/4
 
+// AI helped me to fix algorithm on lines 33 to 44 and find minor bugs
+
 #include <stdio.h>
 #include <string.h>
 
-#define STRLEN 10
+#define STRLEN 4096
 
 int get_instruction_count(char string[STRLEN])
 {
     int len = strlen(string);
-    int dif_count[STRLEN];
-    int pos;
+
+    char dif_count[STRLEN];
+    char pis;
+    int step;
+
     for (int i = 0; i < len; i++)
     {
+        step = i + 1;
+        memset(dif_count, '_', sizeof(dif_count));
         for (int j = 0; j <= i; j++)
         {
-            pos = j;
-            printf("%d %d ", i, j);
 
-            while (pos < len){
-                printf("%c", string[pos]);
-                pos += i+1;
+            for (int pos = j; pos < len; pos += step)
+            {
+
+                char pis = string[pos];
+
+                if (pis == '?')
+                {
+                    continue;
+                }
+                else if (dif_count[j] == '_')
+                {
+                    dif_count[j] = pis;
+                }
+                else if (dif_count[j] != pis)
+                {
+                    dif_count[j] = '#';
+                }
             }
-            printf("\n");
         }
-        printf("-----------------------------------\n");
+
+        if (strchr(dif_count, '#') == NULL)
+        {
+            return i + 1;
+        }
     }
 }
 
@@ -45,12 +67,16 @@ int main(int argc, char *argv[])
     }
 
     int count = 0;
-
     char string[STRLEN];
+
     while (fgets(string, STRLEN, file) != NULL)
     {
+        // line 73 is made by AI:
+        string[strcspn(string, "\r\n")] = '\0';
         count += get_instruction_count(string);
     }
+
     printf("result is: %d\n", count);
+
     return 0;
 }

@@ -10,6 +10,7 @@
 
 typedef enum
 {
+    NOP,
     SET_VALUE,
     MUL,
     DIV,
@@ -26,6 +27,42 @@ typedef struct operation
 } Operation;
 
 #define OP_COUNT 10
+
+int operate(Operation on, int number)
+{
+    if (on.op == NOP)
+        return number;
+    if (on.op == SET_VALUE)
+        return number * 10 + on.val1;
+    if (on.op == MUL)
+        return number * on.val1;
+    if (on.op == DIV)
+        return number / on.val1;
+    if (on.op == REP)
+    {
+        char buf[32];
+        snprintf(buf, sizeof(buf), "%d", number);
+        for (int i = 0; buf[i] != '\0'; i++)
+        {
+            if (buf[i] == on.val1 + '0')
+            {
+                buf[i] = on.val2 + '0';
+            }
+        }
+        return atoi(buf);
+    }
+    if (on.op == OCT)
+    {
+        char buf[32];
+        snprintf(buf, sizeof buf, "%o", number);
+        return atoi(buf);
+    }
+    if (on.op == BKSP)
+    {
+        return number / 10;
+    }
+    return 0;
+}
 
 int main(int argc, char *argv[])
 {
@@ -75,8 +112,9 @@ int main(int argc, char *argv[])
                 state = 1;
                 break;
             }
-            else{
-                pos ++;
+            else
+            {
+                pos++;
                 break;
             }
         case 1:
@@ -129,7 +167,35 @@ int main(int argc, char *argv[])
             }
         }
     }
-    printf("%d\n", input_ops[8].val2);
+
+    input_ops[count].op = NOP;
+    count++;
+
+    int ctr = 0;
+
+    int numbers[1000];
+
+    for (int i = 0; i < count; i++)
+    {
+        for (int j = 0; j < count; j++)
+        {
+            for (int k = 0; k < count; k++)
+            {
+                numbers[ctr] = operate(input_ops[i], operate(input_ops[j], operate(input_ops[k], 0)));
+                ctr++;
+            }
+        }
+    }
+    for (int i = 0; i < ctr; i++)
+    {
+        printf("%d\n", numbers[i]);
+    }
+
+    //here i have all nubers in numbers[] list
+    //making sum of unique numbers is not real challenge, so I created bash command using AI, which gives sum of that:
+    //
+    //./part1 input.txt >vystup.txt
+    //awk '!videne[$1]++ { s += $1 } END { print s }' vystup.txt
 
     return 0;
 }
